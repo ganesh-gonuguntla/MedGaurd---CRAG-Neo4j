@@ -1,9 +1,9 @@
-﻿<h1 align="center">JeevanaRAG</h1>
+﻿<h1 align="center">Medgaurd</h1>
 
 <p align="center"><strong>A graph-powered, AI-augmented medication safety platform designed for elderly patients across India.</strong></p>
 
 <p align="center">
-  Snap a photo of your prescriptions, and JeevanaRAG identifies Indian brand-name medicines and Ayurvedic herbs,
+  Snap a photo of your prescriptions, and Medgaurd identifies Indian brand-name medicines and Ayurvedic herbs,
   uncovers both obvious and hidden drug interactions, and delivers clear safety guidance in everyday language.
 </p>
 
@@ -12,14 +12,14 @@
   Â·
   <a href="https://drive.google.com/file/d/1gquj4NYOrq74wG2DNj3Sqbq6spR4T5Ta/view?usp=drive_link">Download Android APK</a>
   Â·
-  <a href="./docs/JEEVANARAG_COMPLETE_EXPLAINER.md">Full Technical Explainer</a>
+  <a href="./docs/Medgaurd_COMPLETE_EXPLAINER.md">Full Technical Explainer</a>
   Â·
   <a href="#run-locally">Run Locally</a>
 </p>
 
 ## The Problem We Set Out to Solve
 
-JeevanaRAG was created to address a gap we believe most off-the-shelf medication checkers fail to close in the Indian healthcare landscape:
+Medgaurd was created to address a gap we believe most off-the-shelf medication checkers fail to close in the Indian healthcare landscape:
 
 - Elderly patients routinely consume 5â€“10 medications prescribed by multiple specialists
 - Prescriptions are written using Indian commercial brand names rather than international generic identifiers
@@ -39,7 +39,7 @@ Consider a typical real-world scenario the system handles:
 
 `Ecosprin 75 + Warf 5 + Garlic`
 
-JeevanaRAG maps the Indian brand to `aspirin`, flags the bleeding interaction with `warfarin`, layers in the herbal risk from `garlic`, and translates that into a plain-language actionable warning.
+Medgaurd maps the Indian brand to `aspirin`, flags the bleeding interaction with `warfarin`, layers in the herbal risk from `garlic`, and translates that into a plain-language actionable warning.
 
 ## Why This Architecture
 
@@ -76,7 +76,7 @@ JeevanaRAG maps the Indian brand to `aspirin`, flags the bleeding interaction wi
 | Live graph size | 374,752 nodes / 4,742,152 relationships / 37 types |
 | Report provenance regression suite | 16 / 16 passed |
 
-Detailed methodology and results are documented in [JEEVANARAG_COMPLETE_EXPLAINER.md](./docs/JEEVANARAG_COMPLETE_EXPLAINER.md).
+Detailed methodology and results are documented in [Medgaurd_COMPLETE_EXPLAINER.md](./docs/Medgaurd_COMPLETE_EXPLAINER.md).
 
 ## End-to-End Architecture
 
@@ -93,7 +93,7 @@ flowchart LR
 ## User Journey
 
 1. The patient or caregiver selects a preferred language and captures medicine images.
-2. JeevanaRAG processes OCR on each image individually rather than concatenating all text into a single blob.
+2. Medgaurd processes OCR on each image individually rather than concatenating all text into a single blob.
 3. Detected medicines are normalized from Indian brand names into canonical drugs and active ingredients.
 4. Failed or questionable predictions are routed to a unified manual review queue instead of being silently discarded.
 5. The backend executes direct DDI, multi-hop, herb-drug, Beers, ACB, and duplication checks.
@@ -125,7 +125,7 @@ That backend rigor is what gives the mobile experience clinical credibility.
 
 - Demo video: [2-minute app walkthrough](https://drive.google.com/file/d/1flDrBc4azwtw6EeM76nGWD4jQp2GkK5x/view?usp=drivesdk)
 - Android APK: [Download from Drive](https://drive.google.com/file/d/1gquj4NYOrq74wG2DNj3Sqbq6spR4T5Ta/view?usp=drive_link)
-- Full technical explainer: [JEEVANARAG_COMPLETE_EXPLAINER.md](./docs/JEEVANARAG_COMPLETE_EXPLAINER.md)
+- Full technical explainer: [Medgaurd_COMPLETE_EXPLAINER.md](./docs/Medgaurd_COMPLETE_EXPLAINER.md)
 
 ## Run Locally
 
@@ -133,7 +133,7 @@ That backend rigor is what gives the mobile experience clinical credibility.
 <summary>Docker quickstart</summary>
 
 ```bash
-cd jeevanarag
+cd Medgaurd
 cp .env.example .env
 # Fill in required API keys and Neo4j password
 
@@ -144,7 +144,7 @@ curl http://localhost:8000/healthz
 Expected health response:
 
 ```json
-{"status":"ok","service":"JEEVANARAG","neo4j":true,"graph_nodes":374752}
+{"status":"ok","service":"Medgaurd","neo4j":true,"graph_nodes":374752}
 ```
 
 Neo4j Browser:
@@ -172,7 +172,7 @@ open http://localhost:7474
 <summary>Repository layout</summary>
 
 ```text
-jeevanarag/
+Medgaurd/
 â”œâ”€â”€ app/                              # FastAPI app, graph logic, services, data
 â”œâ”€â”€ mobile/                           # Expo / React Native mobile experience
 â”œâ”€â”€ frontend/                         # Next.js web frontend
@@ -187,7 +187,7 @@ jeevanarag/
 
 ## Deep Technical Documentation
 
-The complete story â€” system design rationale, graph construction process, evaluation methodology, and candid limitations â€” is available in [JEEVANARAG_COMPLETE_EXPLAINER.md](./docs/JEEVANARAG_COMPLETE_EXPLAINER.md).
+The complete story â€” system design rationale, graph construction process, evaluation methodology, and candid limitations â€” is available in [Medgaurd_COMPLETE_EXPLAINER.md](./docs/Medgaurd_COMPLETE_EXPLAINER.md).
 
 It covers:
 
